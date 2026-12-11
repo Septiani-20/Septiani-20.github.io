@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Portal Monitoring Septiani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e30613; --red-dark:#b3000f; --yellow:#ffd200;
+    --bg:#f4f5f7; --surface:#ffffff; --ink:#171a21; --muted:#626a7a; --line:#e3e6ec;
+    --shadow:0 8px 24px rgba(23,26,33,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111318; --surface:#1b1e26; --ink:#f2f3f5; --muted:#a7adbb; --line:#2b2f3a;
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:14px}
+
+  /* ===== Bar atas ringkas ===== */
+  .topbar{
+    background:linear-gradient(100deg,var(--red-dark) 0%,var(--red) 58%,#f43a2a 100%);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .topbar::after{
+    content:""; position:absolute; right:-46px; top:-64px; width:150px; height:150px;
+    border-radius:50%; background:var(--yellow); opacity:.92;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  .brand{
+    display:flex;align-items:center;gap:11px;padding:18px 0;
+    font-weight:800;letter-spacing:.01em;font-size:1rem;line-height:1.2;
+  }
+  .brand .mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#fff;
+    display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  .brand small{display:block;font-weight:600;opacity:.88;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-top:2px}
+  .brand .date{
+    margin-left:auto;text-align:right;font-size:.78rem;font-weight:700;line-height:1.35;
+    background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.28);
+    padding:7px 12px;border-radius:12px;white-space:nowrap;
+  }
+
+  /* ===== Ikon aplikasi ===== */
+  main{padding:26px 0 10px}
+  .panel{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:26px 18px 20px;
+  }
+  .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;
+  }
+  .app{
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    padding:4px 2px;border-radius:16px;text-align:center;
+    transition:transform .15s ease;
+  }
+  .app:active{transform:scale(.94)}
+  @media (hover:hover){.app:hover{transform:translateY(-3px)}}
+  .icon{
+    width:64px;height:64px;border-radius:19px;display:grid;place-items:center;
+    color:#fff;box-shadow:0 8px 18px rgba(23,26,33,.18), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .icon svg{width:32px;height:32px}
+  .icon.psm{background:linear-gradient(145deg,#f43a2a,var(--red-dark))}
+  .icon.pps{background:linear-gradient(145deg,#ffb300,#f07d00)}
+  .icon.input{background:linear-gradient(145deg,#3d8bff,#1d55c4)}
+  .icon.medan{background:linear-gradient(145deg,#27c07d,#0e7c4f)}
+  .label{font-size:.78rem;font-weight:700;line-height:1.3;max-width:92px}
+
+  footer{
+    color:var(--muted);font-size:.8rem;text-align:center;
+    padding:20px 0 30px;line-height:1.6;
+  }
+  footer strong{color:var(--ink)}
+
+  @media (max-width:420px){
+    .wrap{padding:0 14px}
+    .panel{padding:22px 10px 16px}
+    .icon{width:58px;height:58px;border-radius:17px}
+    .icon svg{width:29px;height:29px}
+    .label{font-size:.72rem}
+    .brand .date{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.app{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 20V9.5L12 4l8 5.5V20h-5.5v-6h-5v6H4Z" fill="#e30613"/><path d="M4 20h16v-2.2H4V20Z" fill="#ffd200"/></svg>
+      </span>
+      <span>Portal Monitoring<small>Area Septiani &middot; WZ01 Medan</small></span>
+      <span class="date" id="today">Hari ini</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-label="Aplikasi monitoring">
+    <nav class="grid">
+
+      <a class="app" href="https://septiani-20.github.io/monitoring-psm/" target="_blank" rel="noopener"
+         aria-label="Monitoring PSM — pencapaian PSM per kasir" title="Monitoring PSM">
+        <span class="icon psm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="7.5" r="3.5"/>
+            <path d="M3.5 20c.8-3.4 3.4-5.2 6.5-5.2 1.7 0 3.2.5 4.4 1.6"/>
+            <path d="m14.5 19.5 2 2 4-4.5"/>
+          </svg>
+        </span>
+        <span class="label">Monitoring PSM</span>
+      </a>
+
+      <a class="app" href="https://septiani-20.github.io/monitoring-pps/" target="_blank" rel="noopener"
+         aria-label="Monitoring PPS — actual dan pencapaian PPS harian" title="Monitoring PPS">
+        <span class="icon pps" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"/>
+            <path d="M7 20v-5M12 20V9M17 20V5"/>
+            <path d="m6 10 5-4 4 2 4-4"/>
+          </svg>
+        </span>
+        <span class="label">Monitoring PPS</span>
+      </a>
+
+      <a class="app" href="https://septiani-20.github.io/input-ikts/" target="_blank" rel="noopener"
+         aria-label="Input IKTS — form isian data IKTS harian" title="Input IKTS">
+        <span class="icon input" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>
+          </svg>
+        </span>
+        <span class="label">Input IKTS</span>
+      </a>
+
+      <a class="app" href="https://septiani-20.github.io/monitoring-ikts-medan/" target="_blank" rel="noopener"
+         aria-label="Monitoring IKTS Medan — dashboard IKTS dan SAPA Branch Medan" title="Monitoring IKTS Medan">
+        <span class="icon medan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6.5-5.4-6.5-10.2a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21Z"/>
+            <path d="m9.3 10.6 2 2 3.6-3.9"/>
+          </svg>
+        </span>
+        <span class="label">IKTS Medan</span>
+      </a>
+
+    </nav>
+  </section>
+
+  <footer><strong>Portal Monitoring Septiani</strong> &middot; WZ01 Medan<br>Ketuk ikon untuk membuka aplikasinya.</footer>
+</main>
+
+<script>
+(function(){
+  var days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var now=new Date();
+  document.getElementById('today').textContent =
+    days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+})();
+</script>
+</body>
+</html>
