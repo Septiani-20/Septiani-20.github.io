@@ -1,0 +1,188 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/><link rel="icon" href="data:,"/>
+<title>Dashboard SAPA Area Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}:root{--red:#C8102E;--red-dark:#8F0B21;--red-deep:#5E0715;--yellow:#FFC72C;--ink:#1D1A16;--ink2:#4A4238;--ink3:#7A6F5F;--bg:#FAF6EF;--surface:#fff;--surface2:#F3EDE2;--line:#E3D9C6;--good:#1E7B34;--goodbg:#E2F2E5;--warn:#9A6A00;--warnbg:#FBEFC8;--bad:#B3261E;--badbg:#FBE3E0;--hist:#8A8175;--grid:#E7DECD;--shadow:0 1px 2px rgba(60,30,0,.06),0 8px 24px rgba(60,30,0,.07);--r:14px}
+@media(prefers-color-scheme:dark){:root{--ink:#F2EDE3;--ink2:#CFC6B4;--ink3:#9C927E;--bg:#171310;--surface:#221D18;--surface2:#2A241E;--line:#3A332A;--good:#5CC873;--goodbg:#1E3325;--warn:#E3B93E;--warnbg:#3A2F14;--bad:#F0837C;--badbg:#3D1F1C;--grid:#332C24}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+header.hero{background:linear-gradient(135deg,var(--red-deep),var(--red-dark) 46%,var(--red));color:#FFF7E8;margin:0 -16px;padding:26px 16px 0;border-bottom:6px solid var(--yellow)}
+.hero-inner{max-width:1180px;margin:0 auto}.hero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(30px,5.4vw,46px);line-height:1.02;margin:0 0 6px;text-transform:uppercase}.hero h1 .a{color:var(--yellow)}
+.hero p{margin:0;max-width:780px;color:#FFE9C4}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:700;font-size:14px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:18px 0}
+h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:28px;margin:0 0 4px}h3{margin:18px 0 6px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kpi{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.k-label{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.k-value{font-family:"Barlow Condensed",sans-serif;font-size:38px;font-weight:700;line-height:1.1}
+.k-sub{font-size:13.5px;color:var(--ink2)}
+.tblwrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{background:var(--surface2);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td.hist,th.hist{color:var(--hist)}td.proj{background:rgba(255,199,44,.13);font-weight:700}
+tr.total td{font-weight:800;border-top:2px solid var(--line)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.good{background:var(--goodbg);color:var(--good)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.chart{width:100%;height:auto}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;font-weight:700;margin:6px 0}
+.dot{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.notes li{margin:6px 0}.small{font-size:13.5px;color:var(--ink2)}
+footer{color:var(--ink3);font-size:13px;text-align:center;padding:10px}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="hero-inner">
+<h1>Dashboard SAPA <span class="a">Area Project</span></h1>
+<p>Khusus 5 toko project SAPA — W015, W042, W561 (AC Septiani), W562 (AC Oki), W785 (AC Roga). History Jan–Sep 2026 terkunci, Okt–Nov final, Desember MTD berlabel. Poin dashboard dari Januari, sesuai tarikan Danang.</p>
+<div class="chips"><span class="chip">Area %OTD = AVG 5 toko (Okt–Des)</span><span class="chip">Per AC = pooled</span><span class="chip">IKTS ≠ Liga ≠ Komplain</span><span class="chip">SLA Master Rescue</span><span class="chip">Komplain Des 0 DITAHAN</span></div>
+</div></header>
+<nav><a href="#kpi">Ringkasan</a><a href="#poin">Poin Dashboard</a><a href="#pergerakan">Pergerakan</a><a href="#toko">Per Toko</a><a href="#maxdis">Max Display</a><a href="#equipment">Equipment</a><a href="#before">Before vs Phase 1</a><a href="#catatan">Cara Baca</a></nav>
+
+<section id="kpi"><h2>Ringkasan Area Project</h2><p class="sub">Desember MTD: %OTD &amp; poin dashboard 1–18 Des (IKTS resmi), IKTS/Liga resmi 1–20 Des (tarikan Danang 21 Des malam), SLA 1–7 Des, Max Display 1–21 Des, equipment SO 21 Des. Bukan bulan penuh.</p>
+<div class="kpis">
+<div class="kpi"><div class="k-label">Poin Dashboard Area — Des MTD 1–18</div><div class="k-value">98,94</div><div class="k-sub">Okt 82,61 → Nov 70,40 → Des MTD 98,94. Komplain dashboard 0 DITAHAN.</div></div>
+<div class="kpi"><div class="k-label">%OTD Area AVG 5 Toko — Des MTD 1–18</div><div class="k-value">96,38%</div><div class="k-sub">Okt 93,09% → Nov 95,35% → Des MTD 96,38%. Target 98%.</div></div>
+<div class="kpi"><div class="k-label">Komplain Opr — Nov Final</div><div class="k-value">8 kasus</div><div class="k-sub">History Jan–Sep 54, Okt 1, Nov 8. Des fakta W015 Opr 1, dashboard 0 DITAHAN.</div></div>
+<div class="kpi"><div class="k-label">FT — Nov</div><div class="k-value">96,00%</div><div class="k-sub">History 54,55% (30/55), Okt 96%, target 80%. Des -.</div></div>
+<div class="kpi"><div class="k-label">SLA Respon / Penyiapan — Des MTD 1–7</div><div class="k-value">1,58 / 7,54</div><div class="k-sub">Menit, basis Master Rescue. Okt 3,87/9,86, Nov 1,97/8,18.</div></div>
+<div class="kpi"><div class="k-label">Max Display Area Project — MTD 1–21</div><div class="k-value">91,07%</div><div class="k-sub">Rata-rata 4 toko terdaftar, target 95%. Hanya W042 tercapai.</div></div>
+<div class="kpi"><div class="k-label">Equipment SO 21 Des</div><div class="k-value">HP 5 baik / 1 rusak</div><div class="k-sub">Standar/actual 6/6, CUG 6 baik, kendaraan operasional 7 dari standar 9.</div></div>
+</div></section>
+
+<section id="poin"><h2>Poin Dashboard SAPA — Dari Januari</h2>
+<p class="sub">Poin total Dashboard SAPA per AC dan Area, Jan–Sep History terkunci, Okt–Nov final, Des MTD 1–18 (IKTS resmi). Sumber Jan–Nov: DATA SAPA SEPTI (PER AC PER BULAN / PER AREA PER BULAN) via Excel canonical; Des dihitung rumus existing Fulfillment 30 + Komplain maks 30 + 40×%OTD/99% (fulfillment 100%, komplain dashboard 0 DITAHAN sehingga poin komplain maksimum 30).</p>
+<div id="poinChart"></div><div class="tblwrap" id="poinTable"></div>
+<p class="small">YTD Jan–Sep: Septiani 64,80, Oki 99,75, Roga 69,63, Area 70,39. Rata-rata After Okt–Nov: Septiani 84,20 (+19,41), Oki 99,72 (−0,03), Roga 67,00 (−2,63), Area 76,51 (+6,12). Desember MTD belum masuk rata-rata After.</p>
+<h3>Rincian Poin per Indikator — Desember MTD 1–18</h3>
+<p class="sub">Komponen poin yang skemanya terdokumentasi: Fulfillment maks 30, Komplain maks 30, OTD maks 40. FT, SLA, Max Display, dan equipment adalah data di balik dashboard; skema poinnya tidak ada di sumber, jadi poinnya “-”, actual-nya tetap ditampilkan di seksi masing-masing.</p>
+<div class="tblwrap"><table><tr><th>Cakupan</th><th>Fulfillment /30</th><th>Komplain /30</th><th>OTD /40</th><th>Total Poin</th><th>FT</th><th>SLA R/P (mnt)</th><th>Max Display</th></tr>
+<tr><td>Septiani (pooled 98,06%)</td><td>30,00</td><td>30,00 DITAHAN</td><td>39,62</td><td><b>99,62</b></td><td>-</td><td>2,30 / 7,59</td><td>91,67%</td></tr>
+<tr><td>Oki (93,63%)</td><td>30,00</td><td>30,00</td><td>37,83</td><td><b>97,83</b></td><td>-</td><td>3,00 / 11,00</td><td>89,29%</td></tr>
+<tr><td>Roga (93,62%)</td><td>30,00</td><td>30,00</td><td>37,83</td><td><b>97,83</b></td><td>-</td><td>1,00 / 7,00</td><td>-</td></tr>
+<tr class="total"><td>Area Project (AVG 5 toko 96,38%)</td><td>30,00</td><td>30,00 DITAHAN</td><td>38,94</td><td>98,94</td><td>-</td><td>1,58 / 7,54</td><td>91,07%</td></tr></table></div>
+<h3>IKTS Resmi &amp; Poin Liga — Tarikan Danang 1–20 Des</h3>
+<p class="sub">Email Danang Agus Rianto 21 Des 2026 malam, periode 1–20 Des, sama dengan Dashboard Liga SAPA. Tiga angka terpisah: skor IKTS, poin Liga, jumlah komplain.</p>
+<div class="tblwrap"><table><tr><th>Toko</th><th>AC</th><th>Total Order</th><th>Ontime</th><th>Late</th><th>IKTS</th><th>Status</th><th>Poin Liga</th><th>Komplain Opr</th></tr>
+<tr><td>W015 Medan Batang Kuis</td><td>Septiani</td><td>1.721</td><td>1.667</td><td>54</td><td>96,86%</td><td><span class="badge bad">Loser</span></td><td>46</td><td>1</td></tr>
+<tr><td>W042 Utama Batang Kuis</td><td>Septiani</td><td>1.531</td><td>1.512</td><td>19</td><td>98,76%</td><td><span class="badge good">Winner</span></td><td>59</td><td>0</td></tr>
+<tr><td>W561 Desa Kolam</td><td>Septiani</td><td>1.123</td><td>1.099</td><td>24</td><td>97,86%</td><td><span class="badge bad">Loser</span></td><td>46</td><td>0</td></tr>
+<tr><td>W562 Bandar Setia</td><td>Oki</td><td>1.302</td><td>1.224</td><td>78</td><td>94,01%</td><td><span class="badge bad">Loser</span></td><td>42</td><td>0</td></tr>
+<tr><td>W785 DS Bromo Medan</td><td>Roga</td><td>8.811</td><td>8.273</td><td>538</td><td>93,89%</td><td><span class="badge bad">Loser</span></td><td>55</td><td>0</td></tr></table></div>
+</section>
+
+<section id="pergerakan"><h2>Pergerakan Bulanan Jan–Des MTD</h2>
+<p class="sub">Jan–Sep History (abu-abu, terkunci), Okt–Des Project. %OTD Area Jan–Sep tertimbang order, Okt–Des AVG 5 toko. SLA terukur mulai Maret, Jan–Feb “-”.</p>
+<h3>%OTD per AC (pooled) &amp; Area</h3><div id="otdChart"></div><div class="tblwrap" id="otdTable"></div>
+<h3>Komplain Opr (kasus)</h3><div id="kompChart"></div><div class="tblwrap" id="kompTable"></div>
+<p class="small">Komplain Desember dashboard 0 DITAHAN — bukan fakta 0. Fakta tarikan Danang 1–20 Des: W015 Opr 1, toko lain 0.</p>
+<h3>SLA Respon (menit, target &lt;1)</h3><div id="slaRChart"></div><div class="tblwrap" id="slaRTable"></div>
+<h3>SLA Penyiapan (menit, target &lt;10)</h3><div id="slaPChart"></div><div class="tblwrap" id="slaPTable"></div>
+<h3>Max Display Penggunaan (target 95%)</h3><div id="maxChart"></div><div class="tblwrap" id="maxTable"></div>
+<p class="small">Roga/W785 darkstore tidak terdaftar Max Display, “-” semua bulan. Area = rata-rata toko project terdaftar.</p>
+<h3>FT — Functional Test</h3>
+<div class="tblwrap"><table><tr><th>Indikator</th><th>History Jan–Sep</th><th>Target</th><th>Okt</th><th>Nov</th><th>Des</th></tr>
+<tr><td>FT Area (% personil lulus)</td><td>54,55% (30/55)</td><td>80%</td><td>96,00%</td><td>96,00%</td><td>-</td></tr></table></div>
+</section>
+
+<section id="toko"><h2>Per Toko Project — Lengkap</h2>
+<p class="sub">%OTD, order/ontime/late, komplain, dan Max Display per bulan ada di Excel pendamping sheet PER_TOKO. Ringkasan Desember dan November di bawah.</p>
+<div class="tblwrap" id="tokoTable"></div>
+</section>
+
+<section id="maxdis"><h2>Max Display Desember — MTD 1–21</h2>
+<p class="sub">Sumber Report Maxdis 1–21 Des 2026 Cabang Medan. Deret project memakai %Penggunaan; Ketepatan dan AC keseluruhan terpisah berlabel.</p>
+<div class="tblwrap"><table><tr><th>Toko</th><th>AC</th><th>Penggunaan MTD</th><th>Ketepatan MTD</th><th>Penggunaan 21 Des</th><th>Ketepatan 21 Des</th></tr>
+<tr><td>W015 Medan Batang Kuis</td><td>Septiani</td><td>91,67%</td><td>100,00%</td><td>100%</td><td>100%</td></tr>
+<tr><td>W042 Utama Batang Kuis</td><td>Septiani</td><td>97,62%</td><td>98,81%</td><td>100%</td><td>75%</td></tr>
+<tr><td>W561 Desa Kolam</td><td>Septiani</td><td>85,71%</td><td>96,43%</td><td>50%</td><td>100%</td></tr>
+<tr><td>W562 Bandar Setia</td><td>Oki</td><td>89,29%</td><td>91,67%</td><td>75%</td><td>75%</td></tr>
+<tr><td>W785 DS Bromo Medan</td><td>Roga</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+<tr class="total"><td>Area Project (4 toko terdaftar)</td><td>-</td><td>91,07%</td><td>-</td><td>-</td><td>-</td></tr></table></div>
+<p class="small">Kontrol harian 21 Des: W561 Penggunaan 50%, W042 Ketepatan 75%, W562 75%/75%. Pembanding AC keseluruhan (bukan deret project): Septiani 93,90%/99,41%, Oki 95,24%/97,84%, Roga 93,71%/98,90%, AUL 92,32%/97,91%.</p>
+</section>
+
+<section id="equipment"><h2>Equipment — FT, HP SAPA, Kendaraan</h2>
+<p class="sub">SO equipment 21 Des 2026 lengkap 5/5 toko. Standar tetap HP SAPA 6, kendaraan 9; yang berubah hanya Actual/kondisi. HP SAPA Okt–Nov disamakan hasil SO Desember atas arahan Buk Septi, bukan SO historis.</p>
+<div class="tblwrap"><table><tr><th>Toko</th><th>AC</th><th>FT History</th><th>FT Nov</th><th>HP SAPA Standar/Actual/Baik/Rusak</th><th>HP CUG</th><th>Kendaraan Standar/Actual/Baik/Servis/Tidak Bisa</th></tr>
+<tr><td>W015</td><td>Septiani</td><td>4/8 = 50,00%</td><td>8/8 = 100%</td><td>2/2/2/0</td><td>2 baik</td><td>2/2/2/0/0</td></tr>
+<tr><td>W042</td><td>Septiani</td><td>7/8 = 87,50%</td><td>8/8 = 100%</td><td>1/1/1/0</td><td>1 baik</td><td>1/0/0/0/0</td></tr>
+<tr><td>W561</td><td>Septiani</td><td>6/8 = 75,00%</td><td>8/8 = 100%</td><td>1/0/0/0</td><td>actual 0</td><td>1/0/0/0/0</td></tr>
+<tr><td>W562</td><td>Oki</td><td>4/8 = 50,00%</td><td>7/8 = 87,50%</td><td>1/1/0/1</td><td>1 baik</td><td>1/1/1/0/0</td></tr>
+<tr><td>W785</td><td>Roga</td><td>9/23 = 39,13%</td><td>22/23 = 95,65%</td><td>1/2/2/0</td><td>2 baik</td><td>4/4/1/3/0</td></tr>
+<tr class="total"><td>Area</td><td>-</td><td>30/55 = 54,55%</td><td>53/55 = 96,36%</td><td>6/6/5/1</td><td>6 baik</td><td>9/7/4/3/0, operasional 7</td></tr></table></div>
+</section>
+
+<section id="before"><h2>Before vs Phase 1 — Ringkasan Indikator SAPA</h2>
+<div class="tblwrap"><table><tr><th>Indikator</th><th>History</th><th>Target</th><th>Okt</th><th>Nov</th><th>Des MTD</th><th>Status Des</th></tr>
+<tr><td>%OTD Area AVG 5 toko</td><td>80,71%</td><td>99%</td><td>93,09%</td><td>95,35%</td><td>96,38% (1–18)</td><td><span class="badge warn">BELUM</span></td></tr>
+<tr><td>SLA Respon (menit)</td><td>4,00</td><td>1</td><td>3,87</td><td>1,97</td><td>1,58 (1–7)</td><td><span class="badge warn">BELUM</span></td></tr>
+<tr><td>SLA Penyiapan (menit)</td><td>11,00</td><td>10</td><td>9,86</td><td>8,18</td><td>7,54 (1–7)</td><td><span class="badge good">TERCAPAI</span></td></tr>
+<tr><td>Max Display Penggunaan</td><td>89,87%</td><td>95%</td><td>91,00%</td><td>91,88%</td><td>91,07% (1–21)</td><td><span class="badge warn">BELUM</span></td></tr>
+<tr><td>FT Knowledge</td><td>54,55%</td><td>80%</td><td>96,00%</td><td>96,00%</td><td>-</td><td>-</td></tr>
+<tr><td>Komplain Opr (kasus)</td><td>54</td><td>0</td><td>1</td><td>8</td><td>0 DITAHAN</td><td><span class="badge warn">DITAHAN</span></td></tr>
+<tr><td>Kendaraan siap operasional</td><td>9</td><td>14</td><td>13</td><td>13</td><td>7 (SO 21 Des)</td><td><span class="badge warn">BELUM</span></td></tr>
+<tr><td>Poin Dashboard Area</td><td>YTD 70,39</td><td>-</td><td>82,61</td><td>70,40</td><td>98,94 (1–18)</td><td>-</td></tr></table></div>
+</section>
+
+<section id="catatan"><h2>Cara Baca &amp; Sumber Data</h2><ul class="notes">
+<li>History Jan–Sep 2026 terkunci, sudah diajukan ke panel, tidak diubah. Okt–Nov final, Desember MTD berlabel tanggal, bukan bulan penuh.</li>
+<li>%OTD Area Okt–Des = rata-rata sederhana 5 toko (AVG 5 toko); Jan–Sep tertimbang order. Per AC pooled order toko-tokonya.</li>
+<li>Tiga angka SAPA terpisah: skor IKTS, poin Liga SAPA, jumlah komplain Opr. Poin Dashboard SAPA adalah angka keempat dari DATA SAPA SEPTI, jangan dicampur dengan poin Liga.</li>
+<li>IKTS/Liga resmi terbaru tarikan Danang 1–20 Des (email 21 Des 2026 malam). Poin dashboard Desember MTD 1–18 basis IKTS resmi sebelumnya.</li>
+<li>Komplain Desember dashboard ditahan di 0 atas arahan Buk Septi, dilabeli 0 DITAHAN, bukan fakta 0. Fakta: W015 Opr 1 (tercatat 4 Des, shipment S-261130-AGVLBMX, Pending).</li>
+<li>SLA Okt–Des basis Master Rescue tertimbang; Jan–Sep history basis lama. SLA terukur mulai Maret, Jan–Feb “-”.</li>
+<li>Max Display W785 darkstore tidak terdaftar, “-”. Area project rata-rata 4 toko terdaftar.</li>
+<li>Equipment standar tetap HP SAPA 6 / kendaraan 9. SO 21 Des 2026 lengkap 5/5.</li>
+<li>Excel pendamping: Data-Dashboard-SAPA-Area-Project-2026.xlsx (Drive MDP). Sumber canonical: Dashboard-Monitoring-SAPA-Pergerakan-Bulanan.xlsx dan DATA SAPA SEPTI.</li>
+</ul></section>
+<footer>Dashboard SAPA Area Project • 5 toko project • Data per 23 Des 2026 (Desember MTD)</footer>
+</div>
+<script>
+const DATA={"months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des MTD"], "D": {"otd": {"Oki": [0.948905109489051, 0.996525767226404, 0.992323439099284, 0.992968357609242, 0.969753373662168, 0.970341354224958, 0.996719518862767, 0.988869361452841, 0.995645073489385, 0.980769230769231, 0.985181119648738, 0.936332767402377], "Septiani": [0.782136894824708, 0.853541416566627, 0.672153635116598, 0.65400061785604, 0.634020618556701, 0.848352033660589, 0.943101225016119, 0.974345991561181, 0.986510939299227, 0.990152851263962, 0.950396516871404, 0.98062893081761], "Roga": [0.702968673117927, 0.903856981981982, 0.715545070772287, 0.864076464746773, 0.760226767452201, 0.805358255451713, 0.938759248719408, 0.517375198447698, 0.516683244416313, 0.704292399548169, 0.910743134087238, 0.936170212765958], "Area": [0.766950695506518, 0.894761969717637, 0.731003681574024, 0.797288299739725, 0.736444370897457, 0.840164990977056, 0.946664288262576, 0.702530311017396, 0.713570487483531, 0.930908850142938, 0.953457590119479, 0.963777632433506]}, "slaR": {"Oki": [null, null, 2.0, 6.0, 6.0, 6.0, 5.0, 6.0, 4.0, 3.66223404255319, 3.05934553521908, 3.0], "Septiani": [null, null, 2.0, 5.33333333333333, 5.66666666666667, 5.0, 4.66666666666667, 5.0, 5.0, 4.43532846715329, 3.10263653483993, 2.29591836734694], "Roga": [null, null, 2.0, 5.0, 4.0, 3.0, 2.0, 2.0, 4.0, 3.39228206551916, 1.19599222118881, 1.0], "Area": [null, null, 2.0, 5.4, 5.4, 4.8, 4.2, 4.6, 4.6, 3.86768853464132, 1.97135286471353, 1.57754010695187]}, "slaP": {"Oki": [null, null, 15.0, 15.0, 15.0, 13.0, 12.0, 12.0, 11.0, 10.9367088607595, 12.3697802197802, 11.0], "Septiani": [null, null, 8.66666666666667, 11.0, 10.6666666666667, 9.0, 7.33333333333333, 8.0, 8.0, 8.22536669542709, 9.16479225242112, 7.59183673469388], "Roga": [null, null, 22.0, 20.0, 14.0, 9.0, 9.0, 10.0, 13.0, 10.591618412013, 7.01739203495211, 7.0], "Area": [null, null, 12.6, 13.6, 12.2, 9.8, 8.6, 9.2, 9.6, 9.86129753914989, 8.18460544623335, 7.54367201426025]}, "maxdis": {"Oki": [0.7391, 0.975, 0.9274, 0.9333, 0.8871, 0.9318, 0.905, 0.8426, 0.9833, 0.9113, 0.8917, 0.8929], "Septiani": [0.8545, 0.904766666666667, 0.919333333333333, 0.894466666666667, 0.9032, 0.875, 0.9439, 0.898166666666667, 0.883333333333333, 0.9095, 0.927766666666667, 0.916666666666667], "Area": [0.82565, 0.922325, 0.92135, 0.904175, 0.899175, 0.8892, 0.934175, 0.884275, 0.908325, 0.90995, 0.91875, 0.910725]}, "komplain": {"Oki": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Septiani": [1.0, 1.0, 2.0, 3.0, 0.0, 2.0, 1.0, 0.0, 1.0, 0.0, 2.0, 0.0], "Roga": [3.0, 9.0, 5.0, 9.0, 5.0, 6.0, 1.0, 3.0, 2.0, 1.0, 6.0, 0.0], "Area": [4.0, 10.0, 7.0, 12.0, 5.0, 8.0, 2.0, 3.0, 3.0, 1.0, 8.0, 0.0]}, "poin": {"Septiani": [69.1014906999882, 64.4865218814799, 57.1577226309737, 56.4242673881228, 85.6169946891596, 68.0268498448723, 68.1051000006513, 99.3675148105528, 77.3590278504738, 100.006175808645, 68.3998592675315, 99.6213709421257], "Oki": [98.339600383396, 100.263667362683, 100.093876327244, 100.119933640777, 99.1819544914008, 99.2057112818165, 100.271495711627, 99.9543176344582, 100.228083777349, 99.6270396270396, 99.8052977635854, 97.8316269657526], "Roga": [70.9027746714314, 69.519474019474, 59.982340521824, 67.912180393809, 70.7162330283718, 73.7897274929985, 97.9296666149256, 70.9040484221292, 54.6260906834874, 65.9562585676028, 68.0477023873631, 97.8250591016548], "Area": [74.1129068891522, 68.8792715037429, 60.5137631553844, 64.5213609840448, 71.005328117069, 74.2585602414972, 98.2490621520233, 78.38506307141, 63.8311308074154, 82.6124787936541, 70.3985389947265, 98.9405104013538]}}, "toko": {"W015": {"ac": "Septiani", "name": "Medan Batang Kuis", "order": [2524.0, 2376.0, 2736.0, 2649.0, 2830.0, 2295.0, 2672.0, 2272.0, 2350.0, 2676.0, 2537.0, 1574.0], "ontime": [1228.0, 1583.0, 983.0, 812.0, 1113.0, 1620.0, 2327.0, 2139.0, 2294.0, 2655.0, 2239.0, 1524.0], "otd": [0.486529318541997, 0.666245791245791, 0.359283625730994, 0.306530766326916, 0.393286219081272, 0.705882352941177, 0.870883233532934, 0.941461267605634, 0.976170212765958, 0.992152466367713, 0.882538431217974, 0.968233799237611], "komplain": [1.0, 1.0, 2.0, 3.0, 0.0, 2.0, 1.0, 0.0, 1.0, 0.0, 2.0, 0.0], "maxdis": [0.87, 0.8839, 0.9113, 0.8417, 0.8306, 0.875, 0.9217, 0.9074, 0.8917, 0.9113, 0.8833, 0.9167]}, "W042": {"ac": "Septiani", "name": "Utama Batang Kuis", "order": [1858.0, 1870.0, 2063.0, 2049.0, 2226.0, 1839.0, 1946.0, 2086.0, 2155.0, 2380.0, 2200.0, 1398.0], "ontime": [1855.0, 1817.0, 1674.0, 1654.0, 1406.0, 1665.0, 1945.0, 2082.0, 2140.0, 2356.0, 2191.0, 1380.0], "otd": [0.998385360602799, 0.971657754010695, 0.811439650993699, 0.807223035627135, 0.63162623539982, 0.905383360522023, 0.999486125385406, 0.998082454458293, 0.993039443155453, 0.989915966386555, 0.995909090909091, 0.987124463519313], "komplain": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "maxdis": [0.9758, 0.9643, 0.9435, 0.9917, 0.9677, 0.9318, 0.9517, 0.9352, 0.975, 0.9839, 1.0, 0.9762]}, "W561": {"ac": "Septiani", "name": "Desa Kolam", "order": [1608.0, 1585.0, 1762.0, 1776.0, 1928.0, 1570.0, 1586.0, 1567.0, 1574.0, 1748.0, 1694.0, 1003.0], "ontime": [1602.0, 1577.0, 1753.0, 1768.0, 1909.0, 1554.0, 1579.0, 1552.0, 1563.0, 1726.0, 1682.0, 994.0], "otd": [0.996268656716418, 0.994952681388013, 0.994892167990919, 0.995495495495496, 0.990145228215768, 0.989808917197452, 0.995586380832283, 0.990427568602425, 0.993011435832275, 0.987414187643021, 0.992916174734357, 0.991026919242273], "komplain": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "maxdis": [0.7177, 0.8661, 0.9032, 0.85, 0.9113, 0.8182, 0.9583, 0.8519, 0.7833, 0.8333, 0.9, 0.8571]}, "W562": {"ac": "Oki", "name": "Bandar Setia", "order": [1644.0, 1727.0, 1954.0, 1991.0, 2149.0, 1787.0, 1829.0, 1707.0, 1837.0, 2028.0, 1822.0, 1178.0], "ontime": [1560.0, 1721.0, 1939.0, 1977.0, 2084.0, 1734.0, 1823.0, 1688.0, 1829.0, 1989.0, 1795.0, 1103.0], "otd": [0.948905109489051, 0.996525767226404, 0.992323439099284, 0.992968357609242, 0.969753373662168, 0.970341354224958, 0.996719518862767, 0.988869361452841, 0.995645073489385, 0.980769230769231, 0.985181119648738, 0.936332767402377], "komplain": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "maxdis": [0.7391, 0.975, 0.9274, 0.9333, 0.8871, 0.9318, 0.905, 0.8426, 0.9833, 0.9113, 0.8917, 0.8929]}, "W785": {"ac": "Roga", "name": "DS Bromo Medan", "order": [6097.0, 7104.0, 8054.0, 8056.0, 8996.0, 8025.0, 8785.0, 11338.0, 11059.0, 12394.0, 12380.0, 7990.0], "ontime": [4286.0, 6421.0, 5763.0, 6961.0, 6839.0, 6463.0, 8247.0, 5866.0, 5714.0, 8729.0, 11275.0, 7480.0], "otd": [0.702968673117927, 0.903856981981982, 0.715545070772287, 0.864076464746773, 0.760226767452201, 0.805358255451713, 0.938759248719408, 0.517375198447698, 0.516683244416313, 0.704292399548169, 0.910743134087238, 0.936170212765958], "komplain": [3.0, 9.0, 5.0, 9.0, 5.0, 6.0, 1.0, 3.0, 2.0, 1.0, 6.0, 0.0], "maxdis": [null, null, null, null, null, null, null, null, null, null, null, null]}}};
+const COLORS={Septiani:'#C8102E',Oki:'#1D6FB8',Roga:'#1E7B34',Area:'#B8860B'};
+const fmtPct=v=>v==null?'-':(v*100).toFixed(2).replace('.',',')+'%';
+const fmtNum=(v,d=2)=>v==null?'-':v.toFixed(d).replace('.',',');
+const fmtInt=v=>v==null?'-':Math.round(v).toLocaleString('id-ID');
+function table(el,series,fmt){
+ let h='<table><tr><th>Cakupan</th>'+DATA.months.map((m,i)=>'<th class="'+(i<9?'hist':'')+'">'+m+'</th>').join('')+'</tr>';
+ for(const[k,vals]of Object.entries(series)){
+  h+='<tr'+(k==='Area'?' class="total"':'')+'><td>'+k+'</td>'+vals.map((v,i)=>'<td class="'+(i<9?'hist':'proj')+'">'+fmt(v)+'</td>').join('')+'</tr>';
+ }
+ document.getElementById(el).innerHTML=h+'</table>';
+}
+function chart(el,series,fmt){
+ const W=1100,H=340,P={l:64,r:16,t:16,b:36};
+ let vals=[];Object.values(series).forEach(s=>s.forEach(v=>{if(v!=null)vals.push(v)}));
+ let mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*0.12||1;mn-=pad;mx+=pad;
+ const X=i=>P.l+(W-P.l-P.r)*i/11, Y=v=>P.t+(H-P.t-P.b)*(1-(v-mn)/(mx-mn));
+ let s='<div class="legend">'+Object.keys(series).map(k=>'<span><span class="dot" style="background:'+COLORS[k]+'"></span>'+k+'</span>').join('')+'</div>';
+ s+='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img">';
+ for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4,y=Y(v);s+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--grid)"/><text x="'+(P.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--ink3)">'+fmt(v)+'</text>';}
+ s+='<line x1="'+X(8.5)+'" x2="'+X(8.5)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="5 4"/>';
+ DATA.months.forEach((m,i)=>{s+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="var(--ink3)">'+m+'</text>';});
+ for(const[k,vals]of Object.entries(series)){
+  let d='',started=false;
+  vals.forEach((v,i)=>{if(v==null){started=false;return;}d+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';started=true;});
+  s+='<path d="'+d+'" fill="none" stroke="'+COLORS[k]+'" stroke-width="'+(k==='Area'?3.4:2.2)+'"/>';
+  vals.forEach((v,i)=>{if(v!=null)s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.4" fill="'+COLORS[k]+'"><title>'+k+' '+DATA.months[i]+': '+fmt(v)+'</title></circle>';});
+ }
+ document.getElementById(el).innerHTML=s+'</svg>';
+}
+chart('poinChart',DATA.D.poin,v=>fmtNum(v,1));table('poinTable',DATA.D.poin,v=>fmtNum(v,2));
+chart('otdChart',DATA.D.otd,fmtPct);table('otdTable',DATA.D.otd,fmtPct);
+chart('kompChart',DATA.D.komplain,v=>fmtInt(v));table('kompTable',DATA.D.komplain,v=>fmtInt(v));
+chart('slaRChart',DATA.D.slaR,v=>fmtNum(v,1));table('slaRTable',DATA.D.slaR,v=>fmtNum(v,2));
+chart('slaPChart',DATA.D.slaP,v=>fmtNum(v,1));table('slaPTable',DATA.D.slaP,v=>fmtNum(v,2));
+chart('maxChart',DATA.D.maxdis,fmtPct);table('maxTable',DATA.D.maxdis,fmtPct);
+(function(){
+ let h='<table><tr><th>Toko</th><th>AC</th><th>%OTD Nov</th><th>Order/Ontime/Late Nov</th><th>Komplain Nov</th><th>%OTD Des MTD 1–18</th><th>Order/Ontime/Late Des MTD</th><th>Komplain Des Dashboard</th><th>MaxDis Des MTD 1–21</th></tr>';
+ for(const[s,t]of Object.entries(DATA.toko)){
+  const late=i=>t.order[i]==null?'-':fmtInt(t.order[i]-t.ontime[i]);
+  h+='<tr><td>'+s+' '+t.name+'</td><td>'+t.ac+'</td><td>'+fmtPct(t.otd[10])+'</td><td>'+fmtInt(t.order[10])+'/'+fmtInt(t.ontime[10])+'/'+late(10)+'</td><td>'+fmtInt(t.komplain[10])+'</td><td>'+fmtPct(t.otd[11])+'</td><td>'+fmtInt(t.order[11])+'/'+fmtInt(t.ontime[11])+'/'+late(11)+'</td><td>'+(s==='W015'?'0 DITAHAN (fakta 1)':'0')+'</td><td>'+fmtPct(t.maxdis[11])+'</td></tr>';
+ }
+ document.getElementById('tokoTable').innerHTML=h+'</table>';
+})();
+</script></body></html>
