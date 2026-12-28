@@ -33,6 +33,10 @@ tr.total td{font-weight:800;border-top:2px solid var(--line)}
 .dot{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .notes li{margin:6px 0}.small{font-size:13.5px;color:var(--ink2)}
 footer{color:var(--ink3);font-size:13px;text-align:center;padding:10px}
+
+/* Freeze kolom pertama saat tabel digeser (HP) */
+.tblwrap th:first-child,.tblwrap td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+.tblwrap th:first-child{background:var(--surface2);z-index:3}
 </style></head><body><div class="wrap">
 <header class="hero"><div class="hero-inner">
 <h1>Dashboard SAPA <span class="a">Area Project</span></h1>
